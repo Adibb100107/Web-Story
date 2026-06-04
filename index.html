@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>halooo, ini adib</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  background:black;
+  font-family:Arial;
+}
+
+/* background */
+.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle at top,#08142f,#000);
+}
+
+/* slider */
+.slider{
+  display:flex;
+  width:400vw;
+  height:100vh;
+  transition:transform 1.2s ease;
+}
+
+/* slide */
+.slide{
+  width:100vw;
+  height:100vh;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* FOTO FULL */
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  position:absolute;
+  top:0;
+  left:0;
+  filter:brightness(0.55);
+}
+
+/* TEXT */
+.text{
+  position:relative;
+  z-index:2;
+  color:white;
+  max-width:750px;
+  font-size:20px;
+  padding:20px;
+  text-shadow:0 0 20px black;
+  line-height:1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- 🔊 MUSIC -->
+<audio id="bgm" loop>
+  <source src="The Script - Breakeven.webm" type="audio/webm">
+</audio>
+
+<!-- SLIDER -->
+<div class="slider" id="slider">
+
+  <div class="slide">
+    <img src="IMG-20250316-WA0060.jpg (1).jpeg">
+    <div class="text">Kita berawal dari orang asing yang tidak pernah direncanakan untuk bertemu.</div>
+  </div>
+
+  <div class="slide">
+    <img src="IMG-20240308-WA0083.jpg (2).jpeg">
+    <div class="text">Hari demi hari kita mulai terbiasa bersama, sampai semuanya terasa seperti rumah.</div>
+  </div>
+
+  <div class="slide">
+    <img src="IMG-20240417-WA0038.jpg (3).jpeg">
+    <div class="text">Kita pernah diam, pernah salah paham, tapi selalu kembali lagi seperti keluarga.</div>
+  </div>
+
+  <div class="slide">
+    <img src="IMG-20240417-WA0191.jpg (4).jpeg">
+    <div class="text">Dan akhirnya aku sadar… kita bukan sekadar teman, kita sudah seperti saudara.</div>
+  </div>
+
+</div>
+
+<script>
+
+let i = 0;
+const slider = document.getElementById("slider");
+const bgm = document.getElementById("bgm");
+
+// 🔊 FIX AUDIO SHOW PREVIEW (INI KUNCI)
+function unlockAudio(){
+  bgm.volume = 0.7;
+  bgm.currentTime = 0;
+  bgm.play().catch(()=>{});
+}
+
+document.addEventListener("click", unlockAudio, { once:true });
+
+// 🎬 AUTO SLIDE
+setInterval(() => {
+  i++;
+  if(i > 3) i = 0;
+  slider.style.transform = `translateX(-${i * 100}vw)`;
+}, 4500);
+
+</script>
+
+</body>
+</html>
